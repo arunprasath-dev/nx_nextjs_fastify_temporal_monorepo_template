@@ -1,0 +1,14 @@
+node_modules
+**/dist
+**/build
+**/.next
+**/coverage
+**/.turbo
+.nx
+.nx/cache
+pnpm-store
+**/.tsbuildinfo
+**/migrations
+pnpm-lock.yaml
+# Do not format Git hooks
+.husky/

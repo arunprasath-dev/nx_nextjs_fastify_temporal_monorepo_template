@@ -1,0 +1,50 @@
+# dependencies
+node_modules/
+.pnp.cjs
+.pnp.loader.mjs
+
+# builds
+**/dist/
+**/build/
+**/.next/
+**/.turbo/
+**/coverage/
+
+# env
+.env
+.env.local
+.env.*
+!.env.example
+.nx/cache/
+.nx/workspace-data/
+pnpm-store/
+.pnpm-store/
+
+# local/tooling caches
+.cache/
+.corepack/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.eslintcache
+
+# editor
+# Ignore all VS Code settings by default, but allow team-shared recommendations
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+
+# hosting
+.vercel/
+
+# docker
+**/.docker-cache/
+
+# keep Husky hooks (don’t ignore)
+!.husky/

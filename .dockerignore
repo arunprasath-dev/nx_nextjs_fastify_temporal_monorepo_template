@@ -1,0 +1,29 @@
+node_modules
+pnpm-store
+.git
+.gitignore
+.vscode
+**/.husky
+.idea
+.nx
+.github
+Jenkinsfile
+**/.next
+**/dist
+**/build
+**/.turbo
+**/coverage
+**/.DS_Store
+**/*.log
+.env
+.env.*
+# local/tooling caches
+.cache
+.corepack
+# Do NOT ignore Dockerfiles; needed for builds
+# Dockerfile
+# **/Dockerfile
+**/*.local.*
+**/*.dev.*
+**/*.spec.*
+**/*.test.*

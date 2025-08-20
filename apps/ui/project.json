@@ -1,0 +1,37 @@
+{
+  "name": "ui",
+  "$schema": "https://raw.githubusercontent.com/nrwl/nx/refs/heads/master/packages/nx/schemas/nx-schema.json",
+  "sourceRoot": "apps/ui/src",
+  "projectType": "application",
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter ui dev" }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter ui build" }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter ui start" }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter ui lint" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter ui typecheck" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter ui test" }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter ui cy:run" }
+    }
+  },
+  "tags": ["type:app", "scope:ui"]
+}

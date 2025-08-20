@@ -1,0 +1,125 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER:-postgres} || exit 1']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  temporal:
+    image: temporalio/auto-setup:1.25.0
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: postgres
+      POSTGRES_PWD: postgres
+      POSTGRES_SEEDS: db
+    ports:
+      - '7233:7233'
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'tctl --address temporal:7233 workflow list']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  temporal-ui:
+    image: temporalio/ui:2.39.0
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_DEFAULT_NAMESPACE: default
+    ports:
+      - '8080:8080'
+    depends_on:
+      temporal:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      PORT: '4000'
+      TEMPORAL_ADDRESS: 'temporal:7233'
+      # Internal DB connection (container network)
+      DATABASE_URL: 'postgres://postgres:postgres@db:5432/app'
+      # Allow UI origin in dev compose
+      CORS_ORIGIN: 'http://localhost:3000'
+    ports:
+      - '4000:4000'
+    depends_on:
+      temporal:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:4000/health').then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  ui:
+    build:
+      context: .
+      dockerfile: apps/ui/Dockerfile
+    environment:
+      # Browser -> host port
+      NEXT_PUBLIC_API_BASE_URL: 'http://localhost:4000'
+      # Server-side (SSR/route handlers) -> container network
+      API_BASE_URL: 'http://api:4000'
+    ports:
+      - '3000:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3000').then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  temporal-worker:
+    build:
+      context: .
+      dockerfile: apps/temporal-worker/Dockerfile
+    environment:
+      TEMPORAL_ADDRESS: 'temporal:7233'
+      TEMPORAL_TASK_QUEUE: 'default'
+      TEMPORAL_NAMESPACE: 'default'
+    depends_on:
+      temporal:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'setTimeout(()=>process.exit(0), 1000)']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  pgdata:

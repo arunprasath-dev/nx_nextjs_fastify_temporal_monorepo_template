@@ -1,0 +1,76 @@
+services:
+  api:
+    # Run API in watch mode with live-reload
+    image: node:22-alpine
+    user: '${LOCAL_UID:-1000}:${LOCAL_GID:-1000}'
+    working_dir: /workspace
+    command: >-
+      sh -lc "\
+      corepack prepare pnpm@10.15.0 --activate && \
+      corepack pnpm install --store-dir=/pnpm-store --frozen-lockfile=false && \
+      corepack pnpm --filter api dev"
+    environment:
+      NODE_ENV: development
+      HOME: /workspace
+      COREPACK_HOME: /workspace/.corepack
+      PORT: '4000'
+      TEMPORAL_ADDRESS: 'temporal:7233'
+      DATABASE_URL: 'postgres://postgres:postgres@db:5432/app'
+      # Allow UI origin in dev compose
+      CORS_ORIGIN: 'http://localhost:3000'
+      # Improve file watching reliability in containers
+      CHOKIDAR_USEPOLLING: '1'
+    volumes:
+      - .:/workspace
+      - .pnpm-store:/pnpm-store
+      - node_modules:/workspace/node_modules
+
+  ui:
+    # Run Next.js dev server with hot reload
+    image: node:22-alpine
+    user: '${LOCAL_UID:-1000}:${LOCAL_GID:-1000}'
+    working_dir: /workspace
+    command: >-
+      sh -lc "\
+      corepack prepare pnpm@10.15.0 --activate && \
+      corepack pnpm install --store-dir=/pnpm-store --frozen-lockfile=false && \
+      corepack pnpm --filter ui exec next dev -H 0.0.0.0 -p 3000"
+    environment:
+      NODE_ENV: development
+      HOME: /workspace
+      COREPACK_HOME: /workspace/.corepack
+      # Browser -> host port
+      NEXT_PUBLIC_API_BASE_URL: 'http://localhost:4000'
+      # Server-side (SSR/route handlers) -> container network
+      API_BASE_URL: 'http://api:4000'
+      CHOKIDAR_USEPOLLING: '1'
+    volumes:
+      - .:/workspace
+      - .pnpm-store:/pnpm-store
+      - node_modules:/workspace/node_modules
+
+  temporal-worker:
+    # Run worker in watch mode
+    image: node:22-slim
+    user: '${LOCAL_UID:-1000}:${LOCAL_GID:-1000}'
+    working_dir: /workspace
+    command: >-
+      sh -lc "\
+      corepack prepare pnpm@10.15.0 --activate && \
+      corepack pnpm install --store-dir=/pnpm-store --frozen-lockfile=false && \
+      corepack pnpm --filter temporal-worker dev"
+    environment:
+      NODE_ENV: development
+      HOME: /workspace
+      COREPACK_HOME: /workspace/.corepack
+      TEMPORAL_ADDRESS: 'temporal:7233'
+      TEMPORAL_TASK_QUEUE: 'default'
+      TEMPORAL_NAMESPACE: 'default'
+      CHOKIDAR_USEPOLLING: '1'
+    volumes:
+      - .:/workspace
+      - .pnpm-store:/pnpm-store
+      - node_modules:/workspace/node_modules
+
+volumes:
+  node_modules:

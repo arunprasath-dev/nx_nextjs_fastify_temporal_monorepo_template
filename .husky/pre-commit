@@ -1,0 +1,10 @@
+# Run staged file checks fast
+pnpm lint-staged || exit 1
+
+# Block focused tests from being committed
+if git diff --cached --name-only | grep -E '\.(ts|tsx|js|jsx|mjs)$' >/dev/null; then
+  if git diff --cached -U0 | grep -E '\.only\(' >/dev/null; then
+    echo "Error: found focused tests (.only). Remove them before commit." >&2
+    exit 1
+  fi
+fi

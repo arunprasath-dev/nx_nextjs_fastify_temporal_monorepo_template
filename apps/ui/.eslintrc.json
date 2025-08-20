@@ -1,0 +1,40 @@
+{
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "prettier",
+    "next",
+    "next/core-web-vitals"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.cjs", "**/*.mjs", "**/*.js"],
+      "parser": "espree",
+      "parserOptions": {
+        "ecmaVersion": "latest",
+        "sourceType": "module"
+      },
+      "env": { "node": true },
+      "rules": {}
+    },
+    {
+      "files": ["**/__tests__/**/*.ts", "**/*.test.ts"],
+      "rules": {
+        "@typescript-eslint/no-explicit-any": "off"
+      }
+    }
+  ],
+  "rules": {
+    "@typescript-eslint/consistent-type-imports": "warn"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "**/*.d.ts",
+    "**/*.config.mjs",
+    "**/jest.config.mjs",
+    ".next/**",
+    "jest.config.mjs"
+  ]
+}

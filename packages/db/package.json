@@ -1,0 +1,22 @@
+{
+  "name": "@repo/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "migrate:generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "migrate:push": "drizzle-kit migrate --config=drizzle.config.ts"
+  },
+  "dependencies": {
+    "@repo/config": "workspace:*",
+    "drizzle-orm": "^0.44.4",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.5",
+    "drizzle-kit": "^0.31.4"
+  }
+}

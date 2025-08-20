@@ -1,0 +1,29 @@
+{
+  "name": "temporal-worker",
+  "$schema": "https://raw.githubusercontent.com/nrwl/nx/refs/heads/master/packages/nx/schemas/nx-schema.json",
+  "sourceRoot": "apps/temporal-worker/src",
+  "projectType": "application",
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter temporal-worker dev" }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter temporal-worker build" }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter temporal-worker start" }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter temporal-worker lint" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "pnpm --filter temporal-worker typecheck" }
+    }
+  },
+  "tags": ["type:app", "scope:temporal"]
+}

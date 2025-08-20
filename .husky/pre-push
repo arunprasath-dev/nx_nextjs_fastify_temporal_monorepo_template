@@ -1,0 +1,2 @@
+# Only run affected lint/typecheck/test relative to defaultBase (main)
+pnpm nx affected -t lint,typecheck,test || exit 1

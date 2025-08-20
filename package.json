@@ -1,0 +1,57 @@
+{
+  "name": "repo-root",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r run build",
+    "db:generate": "pnpm --filter @repo/db migrate:generate",
+    "db:migrate": "pnpm --filter @repo/db migrate:push",
+    "dev": "pnpm -r --workspace-concurrency=3 run dev",
+    "dev:apps": "pnpm -r --stream --filter api --filter temporal-worker --filter ui run dev",
+    "format": "prettier --write .",
+    "lint": "pnpm -r run lint",
+    "nx": "nx",
+    "prepare": "husky || true",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "lint-staged": {
+    "**/*.{js,ts,tsx,jsx,json,md,mdx,yml,yaml,css,scss}": [
+      "prettier --write"
+    ],
+    "**/*.{ts,tsx,js,jsx}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored"
+    ],
+    "**/package.json": [
+      "sort-package-json"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@eslint/js": "^9.33.0",
+    "@nx/eslint": "^21.4.0",
+    "@nx/next": "^21.4.0",
+    "@nx/node": "^21.4.0",
+    "@types/node": "^24.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.40.0",
+    "@typescript-eslint/parser": "^8.40.0",
+    "dotenv": "^17.2.1",
+    "eslint": "^9.33.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.5",
+    "nx": "^21.4.0",
+    "pino": "^9.9.0",
+    "prettier": "^3.6.2",
+    "sort-package-json": "^3.4.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2",
+    "zod": "^4.0.17"
+  },
+  "packageManager": "pnpm@10.15.0+sha512.486ebc259d3e999a4e8691ce03b5cac4a71cbeca39372a9b762cb500cfdf0873e2cb16abe3d951b1ee2cf012503f027b98b6584e4df22524e0c7450d9ec7aa7b",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10.15.0"
+  }
+}

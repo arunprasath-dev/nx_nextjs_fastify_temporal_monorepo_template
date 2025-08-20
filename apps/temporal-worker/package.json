@@ -1,0 +1,35 @@
+{
+  "name": "temporal-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsup src/worker.ts src/workflows/*.ts --format esm --dts --out-dir dist",
+    "dev": "tsx watch src/worker.ts",
+    "lint": "eslint --ext .ts --max-warnings=0 .",
+    "start": "node dist/worker.js",
+    "test": "jest --config ./jest.config.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@repo/config": "workspace:*",
+    "@repo/logger": "workspace:*",
+    "@repo/schemas": "workspace:*",
+    "@temporalio/client": "^1.12.2",
+    "@temporalio/worker": "^1.12.2",
+    "@temporalio/workflow": "^1.12.2"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.0.5",
+    "@swc/core": "^1.13.3",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.3.0",
+    "eslint": "^9.33.0",
+    "jest": "^30.0.5",
+    "jest-environment-node": "^30.0.5",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  }
+}
